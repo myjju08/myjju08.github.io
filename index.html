@@ -8,7 +8,7 @@
   <title>Juhyeong Kim — Researcher</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0c1f36;
@@ -19,18 +19,18 @@
       --text: #465b6d;
       --muted: #596f84;
       --line: rgba(20, 42, 66, 0.14);
-      --white: #f7fafc;
       --accent: #93c5f4;
       --accent-dark: #2f6fa9;
-      --sidebar-width: 16.5rem;
-      --site-width: 80rem;
+      --sidebar-width: 14rem;
+      --site-width: 72rem;
+      --page-gutter: clamp(1rem, 3vw, 2rem);
+      --header-height: 3.5rem;
     }
 
     * { box-sizing: border-box; }
 
     html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 3rem;
+      scroll-padding-top: calc(var(--header-height) + 0.85rem);
     }
 
     body {
@@ -49,27 +49,80 @@
       background: var(--accent);
     }
 
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: min(100%, var(--site-width));
+      margin: 0 auto;
+      padding: 0.3rem var(--page-gutter);
+    }
+
+    .site-home {
+      color: var(--ink);
+      font: 700 0.95rem/1.25 "Manrope", sans-serif;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-home:hover { color: var(--accent-dark); }
+
+    .site-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.15rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      padding: 0.2rem clamp(0.2rem, 1vw, 0.8rem);
+      border-radius: 0.4rem;
+      color: var(--text);
+      font: 600 0.875rem/1.25 "Manrope", sans-serif;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="location"] {
+      color: var(--navy-soft);
+      background: var(--paper);
+    }
+
+    .site-nav a[aria-current="location"] { box-shadow: inset 0 -2px var(--accent-dark); }
+
     .site-shell {
       display: grid;
       grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
       align-items: start;
-      gap: clamp(2rem, 4vw, 4rem);
+      gap: clamp(1.5rem, 3.5vw, 2.75rem);
       width: min(100%, var(--site-width));
-      min-height: 100vh;
       margin: 0 auto;
-      padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem) 0;
+      padding: clamp(1.4rem, 3.2vw, 2.5rem) var(--page-gutter) 0;
     }
 
     .sidebar {
       position: sticky;
-      top: 1.5rem;
+      top: calc(var(--header-height) + 1rem);
       align-self: start;
       min-width: 0;
       color: var(--text);
-      background: linear-gradient(155deg, #edf5fc, #f8fbfe 65%);
+      background: #f8fbfd;
       border: 1px solid #d8e5f0;
-      border-radius: 1.15rem;
-      box-shadow: 0 0.75rem 2rem rgba(36, 92, 137, 0.08);
+      border-radius: 0.85rem;
     }
 
     .sidebar-inner {
@@ -78,98 +131,72 @@
       grid-template-areas:
         "photo"
         "identity"
-        "contact"
-        "navigation";
-      gap: 1rem;
-      padding: 1.15rem;
+        "contact";
+      gap: 0.75rem;
+      padding: 0.9rem;
     }
 
-    .identity { grid-area: identity; min-width: 0; align-self: center; margin: 0; }
+    .identity { grid-area: identity; min-width: 0; align-self: center; text-align: center; }
 
     .eyebrow {
-      margin: 0 0 0.45rem;
+      margin: 0 0 0.3rem;
       color: var(--accent-dark);
-      font: 600 0.7rem/1.2 "Manrope", sans-serif;
-      letter-spacing: 0.13em;
+      font: 700 0.75rem/1.2 "Manrope", sans-serif;
+      letter-spacing: 0.075em;
       text-transform: uppercase;
     }
 
     .name {
-      max-width: none;
       margin: 0;
       color: var(--ink);
-      font: 600 2rem/1.08 "Space Grotesk", sans-serif;
-      letter-spacing: -0.035em;
+      font: 700 1.45rem/1.18 "Manrope", sans-serif;
+      letter-spacing: -0.04em;
     }
 
     .role {
-      max-width: none;
-      margin: 0.55rem 0 0;
+      margin: 0.35rem 0 0;
       color: var(--text);
       font-size: 0.875rem;
-      line-height: 1.5;
+      line-height: 1.45;
     }
+
+    .role span { white-space: nowrap; }
 
     .profile-row {
       grid-area: photo;
       align-self: center;
+      justify-self: center;
       margin: 0;
+      padding: 0.2rem;
+      background: #fff;
+      border: 1px solid #d8e5f0;
+      border-radius: 0.45rem;
     }
 
     .portrait {
       display: block;
-      width: 100%;
+      width: 5.5rem;
+      max-width: 100%;
       height: auto;
-      aspect-ratio: 6 / 5;
-      object-fit: cover;
-      object-position: center 23%;
-      border: 1px solid rgba(47, 111, 169, 0.16);
-      border-radius: 0.75rem;
+      object-fit: contain;
     }
 
-    .side-nav {
-      grid-area: navigation;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.2rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(47, 111, 169, 0.14);
-    }
-
-    .side-nav a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 2.75rem;
-      padding: 0.45rem 0.2rem;
-      border: 1px solid transparent;
-      border-radius: 0.6rem;
-      color: var(--text);
-      font: 600 0.875rem/1.2 "Manrope", sans-serif;
-      text-decoration: none;
-      transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-    }
-
-    .side-nav a:hover,
-    .side-nav a[aria-current="location"] {
-      color: #153653;
-      background: rgba(147, 197, 244, 0.22);
-      border-color: rgba(47, 111, 169, 0.28);
-    }
     .sidebar-footer {
       grid-area: contact;
       display: grid;
-      gap: 0.65rem;
+      gap: 0.55rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
     }
 
-    .contact-details { display: grid; min-width: 0; gap: 0.5rem; }
+    .contact-details { display: grid; min-width: 0; gap: 0.35rem; }
 
     .location-chip {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
       color: var(--text);
-      font: 500 0.875rem/1.4 "Manrope", sans-serif;
+      font: 500 0.875rem/1.4 "DM Sans", sans-serif;
     }
 
     .location-chip svg {
@@ -184,7 +211,7 @@
       align-items: center;
       gap: 0.6rem;
       color: var(--text);
-      font: 500 0.875rem/1.4 "Manrope", sans-serif;
+      font: 500 0.875rem/1.4 "DM Sans", sans-serif;
       overflow-wrap: anywhere;
       text-decoration: none;
       transition: color 180ms ease;
@@ -196,16 +223,15 @@
 
     .socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
 
-    .cv-download,
     .socials a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      min-height: 2.75rem;
+      min-height: 2.4rem;
       padding: 0.55rem 0.25rem;
       border: 1px solid rgba(47, 111, 169, 0.18);
-      border-radius: 0.5rem;
+      border-radius: 0.4rem;
       color: #4f6b80;
       background: rgba(255, 255, 255, 0.58);
       font: 600 0.875rem/1.2 "Manrope", sans-serif;
@@ -213,21 +239,21 @@
       transition: 180ms ease;
     }
 
-    .cv-download {
+    .socials .cv-download {
       grid-column: 1 / -1;
       color: #fff;
       background: var(--navy-soft);
       border-color: var(--navy-soft);
     }
 
-    .cv-download:hover,
     .socials a:hover {
       color: #ffffff;
       background: var(--accent-dark);
       border-color: var(--accent-dark);
     }
 
-    .socials svg { width: 1rem; height: 1rem; fill: currentColor; }
+    .socials svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; fill: currentColor; }
+    .socials .cv-download svg { fill: none; }
 
     a:focus-visible {
       outline: 2px solid var(--accent-dark);
@@ -237,12 +263,12 @@
     main { min-width: 0; }
 
     .content {
-      padding: 0 0 3rem;
+      padding: 0 0 2.1rem;
     }
 
     .intro,
     .content-section {
-      padding: clamp(2rem, 4vw, 2.8rem) 0;
+      padding: clamp(1.4rem, 2.7vw, 2rem) 0;
       border-top: 1px solid var(--line);
     }
 
@@ -251,17 +277,17 @@
     .section-label {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      margin: 0 0 1.2rem;
+      gap: 0.6rem;
+      margin: 0 0 0.8rem;
       color: var(--ink);
-      font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.2 "Space Grotesk", sans-serif;
-      letter-spacing: -0.035em;
+      font: 700 clamp(1.25rem, 2vw, 1.55rem)/1.25 "Manrope", sans-serif;
+      letter-spacing: -0.03em;
     }
 
     .section-label span {
       display: grid;
-      width: 2rem;
-      height: 1.65rem;
+      width: 1.65rem;
+      height: 1.4rem;
       place-items: center;
       border-radius: 0.35rem;
       color: var(--accent-dark);
@@ -271,10 +297,9 @@
     }
 
     .intro-copy {
-      max-width: none;
       margin: 0;
-      font-size: 1.04rem;
-      line-height: 1.78;
+      font-size: 1rem;
+      line-height: 1.7;
     }
 
     .intro-copy strong { color: var(--ink); font-weight: 600; }
@@ -291,14 +316,14 @@
     .interest-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 1.25rem 0 0;
+      gap: 0.4rem;
+      margin: 0.9rem 0 0;
       padding: 0;
       list-style: none;
     }
 
     .interest-list li {
-      padding: 0.46rem 0.78rem;
+      padding: 0.3rem 0.55rem;
       border: 1px solid var(--line);
       border-radius: 999px;
       color: var(--ink);
@@ -310,14 +335,14 @@
 
     .publication {
       display: grid;
-      grid-template-columns: minmax(12rem, 0.92fr) minmax(0, 1.45fr);
-      gap: clamp(1.2rem, 2.2vw, 2rem);
-      align-items: center;
-      padding: 0 0 2.8rem;
+      grid-template-columns: minmax(10rem, 0.78fr) minmax(0, 1.8fr);
+      gap: clamp(1rem, 2.2vw, 1.65rem);
+      align-items: start;
+      padding: 0 0 1.35rem;
     }
 
     .publication + .publication {
-      padding-top: 2.8rem;
+      padding-top: 1.35rem;
       border-top: 1px solid var(--line);
     }
 
@@ -365,25 +390,25 @@
     .pub-title {
       margin: 0;
       color: var(--ink);
-      font: 600 clamp(1.08rem, 1.5vw, 1.24rem)/1.45 "Manrope", sans-serif;
+      font: 700 clamp(1.02rem, 1.4vw, 1.12rem)/1.4 "Manrope", sans-serif;
       letter-spacing: -0.018em;
     }
 
     .authors,
     .venue,
-    .summary { margin: 0.7rem 0 0; }
-    .authors { font-size: 0.87rem; line-height: 1.65; }
+    .summary { margin: 0.48rem 0 0; }
+    .authors { font-size: 0.875rem; line-height: 1.55; }
     .authors strong { color: var(--ink); font-weight: 600; }
     .authors sup { color: var(--accent-dark); font-weight: 700; }
     .venue { color: var(--ink); font: 600 0.875rem/1.5 "Manrope", sans-serif; }
     .venue-featured { color: var(--navy-soft); font-weight: 700; }
-    .summary { color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
+    .summary { color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
 
     .pub-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 1rem;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
     }
 
     .pub-links a {
@@ -402,23 +427,21 @@
     .pub-links a:hover { background: var(--paper-deep); border-color: var(--accent-dark); }
 
     .legend {
-      margin: 0 0 1.6rem;
+      margin: 0 0 1.05rem;
       color: var(--muted);
       font-size: 0.875rem;
     }
 
-    .timeline { position: relative; }
-
     .timeline-item {
       display: grid;
-      grid-template-columns: 4.2rem minmax(0, 1fr) auto;
-      gap: 1.25rem;
+      grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+      gap: 0.9rem;
       align-items: start;
-      padding: 0 0 2.5rem;
+      padding: 0 0 1.1rem;
     }
 
     .timeline-item + .timeline-item {
-      padding-top: 2.5rem;
+      padding-top: 1.1rem;
       border-top: 1px solid var(--line);
     }
 
@@ -426,8 +449,8 @@
 
     .logo-frame {
       display: grid;
-      width: 4.2rem;
-      height: 3.6rem;
+      width: 100%;
+      height: 2.9rem;
       place-items: center;
       padding: 0;
     }
@@ -439,7 +462,7 @@
     .timeline-title {
       margin: 0;
       color: var(--ink);
-      font: 600 1.03rem/1.45 "Manrope", sans-serif;
+      font: 700 1rem/1.4 "Manrope", sans-serif;
       letter-spacing: -0.01em;
     }
 
@@ -484,7 +507,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding-top: 2rem;
+      padding-top: 1.2rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font: 500 0.74rem/1.5 "Manrope", sans-serif;
@@ -498,65 +521,88 @@
 
     .back-to-top:hover { color: var(--accent-dark); }
 
-    @media (max-height: 44rem) {
+    @media (max-height: 32rem) {
       .sidebar { position: static; }
     }
 
     @media (max-width: 58rem) {
-      html { scroll-padding-top: 1rem; }
       .site-shell {
         grid-template-columns: minmax(0, 1fr);
-        gap: 2rem;
-        padding-top: 1.25rem;
+        gap: 1.5rem;
       }
       .sidebar { position: static; }
       .sidebar-inner {
-        grid-template-columns: 6rem minmax(0, 1fr) minmax(13rem, auto);
-        grid-template-areas:
-          "photo identity contact"
-          "navigation navigation navigation";
-        gap: 0.95rem;
+        grid-template-columns: auto minmax(0, 1fr) minmax(12rem, auto);
+        grid-template-areas: "photo identity contact";
+        gap: 0.85rem;
       }
       .portrait {
-        aspect-ratio: 1;
-        object-position: center 26%;
+        width: 4.25rem;
       }
-      .side-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .identity { text-align: left; }
+      .sidebar-footer {
+        padding: 0 0 0 0.85rem;
+        border-top: 0;
+        border-left: 1px solid var(--line);
+      }
     }
 
     @media (max-width: 40rem) {
-      .site-shell { padding: 0.85rem 1rem 0; }
+      .site-home { display: none; }
+      .site-nav { width: 100%; justify-content: space-between; }
+      .header-inner { padding-inline: max(0.65rem, calc(var(--page-gutter) - 0.3rem)); }
+      .site-shell { padding-top: 0.9rem; }
       .sidebar-inner {
-        grid-template-columns: 4.75rem minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr);
         grid-template-areas:
           "photo identity"
-          "contact contact"
-          "navigation navigation";
-        padding: 0.95rem;
+          "contact contact";
+        padding: 0.8rem;
       }
-      .name { font-size: 1.65rem; }
-      .role { margin-top: 0.4rem; }
-      .side-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .publication { grid-template-columns: 1fr; gap: 1.4rem; }
-      .pub-media { width: 100%; max-width: 32rem; }
+      .portrait { width: 3.6rem; }
+      .name { font-size: 1.35rem; }
+      .sidebar-footer { padding: 0.65rem 0 0; border-top: 1px solid var(--line); border-left: 0; }
+      .contact-details { display: flex; flex-wrap: wrap; column-gap: 0.95rem; }
+      .socials a { min-height: 2.75rem; }
+      .publication { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+      .pub-media { width: 100%; max-width: 23rem; }
       .timeline-item {
-        grid-template-columns: 3.2rem minmax(0, 1fr);
-        gap: 1rem;
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        gap: 0.2rem 0.75rem;
       }
-      .logo-frame { width: 3.2rem; height: 3rem; }
-      .timeline-date { grid-column: 2; grid-row: 2; margin-top: -0.65rem; }
-      .page-footer { align-items: flex-start; flex-direction: column; }
+      .logo-frame { height: 2.5rem; }
+      .timeline-date { grid-column: 2; white-space: normal; }
+      .page-footer { flex-wrap: wrap; gap: 0.4rem 1rem; }
+    }
+
+    @media (max-width: 21rem) {
+      .site-nav { gap: 0; }
+      .site-nav a { padding-inline: 0.1rem; }
+    }
+
+    @media (max-width: 18rem) {
+      .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body id="top">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-home" href="#top">Juhyeong Kim</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+      </nav>
+    </div>
+  </header>
   <div class="site-shell">
-    <aside class="sidebar" aria-label="Profile and navigation">
+    <aside class="sidebar" aria-label="Profile">
       <div class="sidebar-inner">
         <div class="profile-row">
           <img class="portrait" src="profile.jpg" alt="Portrait of Juhyeong Kim" width="827" height="1063" />
@@ -565,7 +611,7 @@
         <div class="identity">
           <p class="eyebrow">Researcher · KAIST AI</p>
           <h1 class="name">Juhyeong Kim</h1>
-          <p class="role">Generative Models, Diffusion Models, World Models</p>
+          <p class="role"><span>Generative Models,</span> <span>Diffusion Models,</span> <span>World Models</span></p>
         </div>
 
         <div class="sidebar-footer">
@@ -594,12 +640,6 @@
             </a>
           </div>
         </div>
-        <nav class="side-nav" aria-label="Primary navigation">
-          <a href="#about" aria-current="location">About</a>
-          <a href="#publications">Publications</a>
-          <a href="#experience">Experience</a>
-          <a href="#education">Education</a>
-        </nav>
       </div>
     </aside>
 
@@ -757,23 +797,26 @@
 
         <footer class="page-footer">
           <span>© 2026 Juhyeong Kim · Built with GitHub Pages</span>
-          <a class="back-to-top" href="#top">Back to top ↑</a>
+          <a class="back-to-top" href="#top">Back to top</a>
         </footer>
       </div>
     </main>
   </div>
 
   <script>
-    const navigationLinks = [...document.querySelectorAll('.side-nav a')];
+    const siteHeader = document.querySelector('.site-header');
+    const navigationLinks = [...siteHeader.querySelectorAll('.site-nav a[href^="#"]')];
     const sections = navigationLinks.map((link) => document.querySelector(link.hash));
     let pendingUpdate = false;
 
     function updateNavigation() {
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const atBottom = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const readingLine = siteHeader.getBoundingClientRect().bottom + 32;
       let activeIndex = 0;
 
       sections.forEach((section, index) => {
-        if (section.getBoundingClientRect().top <= window.innerHeight * 0.25) activeIndex = index;
+        if (section.getBoundingClientRect().top <= readingLine) activeIndex = index;
       });
 
       if (atBottom) activeIndex = sections.length - 1;
@@ -790,9 +833,15 @@
       requestAnimationFrame(updateNavigation);
     }
 
+    function measureHeader() {
+      document.documentElement.style.setProperty('--header-height', `${siteHeader.offsetHeight}px`);
+      scheduleNavigationUpdate();
+    }
+
     window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
-    window.addEventListener('resize', scheduleNavigationUpdate);
-    updateNavigation();
+    window.addEventListener('resize', measureHeader);
+    if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(siteHeader);
+    measureHeader();
   </script>
 </body>
 </html>

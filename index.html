@@ -484,14 +484,14 @@
     .details {
       margin: 0.75rem 0 0;
       padding: 0;
+      padding-inline-start: 1rem;
       color: var(--text);
       font-size: 0.84rem;
       line-height: 1.65;
-      list-style: none;
+      list-style: disc;
     }
 
-    .details li { position: relative; padding-left: 0.85rem; }
-    .details li::before { position: absolute; left: 0; color: var(--accent-dark); content: "—"; }
+    .details li::marker { color: var(--accent-dark); font-size: 0.8em; }
 
     .page-footer {
       display: flex;
@@ -718,7 +718,7 @@
                 <div>
                   <h3 class="timeline-title">Research Intern</h3>
                   <p class="timeline-subtitle">NAVER Cloud · Pangyo, South Korea</p>
-                  <p class="timeline-meta">Image/Video Generation Team</p>
+                  <p class="timeline-meta">Vision Team: Image/Video Generation</p>
                 </div>
                 <p class="timeline-date">2026.11 — Current</p>
               </article>
